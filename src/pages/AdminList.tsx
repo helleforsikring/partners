@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Loader2, LogOut, Plus, Trash2, ExternalLink, Pencil, Trash, RotateCcw } from "lucide-react";
+import { Loader2, LogOut, Plus, Trash2, ExternalLink, Pencil, Trash, RotateCcw, Download } from "lucide-react";
+import { downloadLogo } from "@/lib/download-logo";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchPages, fetchDeletedPages } from "@/lib/data";
 import type { LandingPage } from "@/lib/types";
@@ -124,6 +125,12 @@ export default function AdminList() {
                   <div className="text-xs text-muted-foreground">/p/{p.slug}</div>
                 </div>
                 <span className="hidden sm:inline-block h-5 w-5 rounded-full border border-border" style={{ backgroundColor: p.accent_color }} title={p.accent_color} />
+                {p.logo_url && (
+                  <button onClick={() => downloadLogo(p.logo_url!, p.slug)} title="Download logo"
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground">
+                    <Download className="h-3.5 w-3.5" /> Logo
+                  </button>
+                )}
                 <Link to={`/p/${p.slug}`} className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground">
                   <ExternalLink className="h-3.5 w-3.5" /> Vis
                 </Link>

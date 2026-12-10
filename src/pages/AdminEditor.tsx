@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Loader2, Plus, RotateCcw, Save, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Plus, RotateCcw, Save, Trash2, Upload, Download } from "lucide-react";
+import { downloadLogo } from "@/lib/download-logo";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchPageBySlug } from "@/lib/data";
 import type { LandingPage, Product } from "@/lib/types";
@@ -221,6 +222,13 @@ export default function AdminEditor() {
                 {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                 Upload nyt logo
               </button>
+              {page.logo_url && (
+                <button type="button" onClick={() => downloadLogo(page.logo_url!, page.slug || slugify(page.name))}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-2 text-sm hover:bg-secondary">
+                  <Download className="h-4 w-4" />
+                  Download logo
+                </button>
+              )}
             </div>
           </Field>
 
